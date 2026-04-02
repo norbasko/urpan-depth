@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.coverage
+.coverage.*
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+
+# urpan-depth generated outputs
+urpan_depth_outputs/
+
+# COLMAP logs
+colmap.INFO
+colmap*.log.INFO*

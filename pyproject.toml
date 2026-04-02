@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urpan-depth"
+version = "0.1.0"
+description = "Resumable metric depth pipeline for GoPro MAX street panoramas"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "urpan-depth"}]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "Pillow>=10.0",
+  "opencv-python>=4.8",
+  "pyproj>=3.6",
+  "scipy>=1.11",
+  "trimesh>=4.0",
+  "matplotlib>=3.7",
+  "tqdm>=4.65"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0"
+]
+colmap = [
+  "pycolmap>=0.6"
+]
+
+[project.scripts]
+urpan-depth = "urbangs_depth.cli.main:main"
+urpan-depth-stage = "urbangs_depth.cli.run_stage:main"
+urpan-depth-batch = "urbangs_depth.cli.batch:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
